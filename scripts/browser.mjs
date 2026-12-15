@@ -35,6 +35,15 @@ try {
     await page.goto('https://example.invalid/test/')
     await check()
     assert.match(await page.locator('main').innerText(),/中文测试/)
+    async function checkProse(selector) {
+      const paragraphs=page.locator(selector)
+      assert.ok(await paragraphs.count()>0,selector)
+      assert.ok(await paragraphs.evaluateAll(nodes=>nodes.every(node=>{
+        const style=getComputedStyle(node)
+        return style.textAlign==='justify' && style.textAlignLast==='start'
+      })),selector)
+    }
+    await checkProse('.about .prose p')
     async function checkPortrait(ratio,viewport=width) {
       // Let ResizeObserver respond to changes in the biography.
       if(ratio<1) await page.waitForFunction(ratio => {
@@ -92,11 +101,17 @@ try {
     await page.locator('nav a').nth(1).click()
     await page.locator('summary').click()
     assert.ok(await page.locator('details .prose').isVisible())
+    await checkProse('section > .prose p')
+    await checkProse('article > p.prose')
+    await checkProse('article > p.note')
+    await checkProse('details[open] .prose p')
     await check()
     await page.locator('summary').click()
     assert.ok(!await page.locator('details .prose').isVisible())
     await page.locator('nav a').nth(2).click()
     assert.match(await page.locator('main').innerText(),/测试译文/)
+    await page.locator('summary').click()
+    await checkProse('details[open] .prose p')
     await check()
     await page.locator('nav a').nth(3).click()
     await page.waitForLoadState('load')

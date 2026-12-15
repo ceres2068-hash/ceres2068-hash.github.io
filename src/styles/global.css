@@ -55,8 +55,12 @@ h3, h4 { font-size: 1rem }
 section, .prose, .about:not(.split) { max-width: 660px }
 section + section { margin-top: 72px }
 .prose > * + * { margin-top: 24px }
-.about { text-align: justify; text-align-last: start }
-.about .prose { -webkit-hyphens: auto; hyphens: auto }
+.prose p, p.prose, p.note {
+  text-align: justify;
+  text-align-last: start;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
 .split { display: grid; grid-template-columns: minmax(0, 340fr) minmax(0, 660fr); column-gap: 7.4%; align-items: start }
 /* Expand the About layout to the left, keeping the navigation's right edge fixed. */
 @media (min-width: 1200px) {

@@ -4,7 +4,7 @@ events:
   - conference: "The 10th Annual Academic Conference of the Epistemology Professional Committee, Chinese Society for Modern Foreign Philosophy"
     host: "Yunnan Normal University"
     location: "Kunming"
-    date: "Jul 2026"
+    date: "2026-07"
     type: ""
     presented: true
     handout: ""

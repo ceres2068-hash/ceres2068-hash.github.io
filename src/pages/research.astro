@@ -25,7 +25,7 @@ const format = (date, day=false) => {
       <h3>{p.title}</h3>
       {p.coauthors && <p class="meta">With {p.coauthors}</p>}
       {(p.status||p.date) && <p class="meta">{[p.status,format(p.date)].filter(Boolean).join(' · ')}</p>}
-      {p.description && <p>{p.description}</p>}
+      {p.description && <p class="prose">{p.description}</p>}
       <Resources entry={p} />
     </article>)}
   </section>)}

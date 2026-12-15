@@ -30,9 +30,9 @@ export const md=(fields,body='')=>'---\n'+fields+'\n---\n'+body
 export async function populate(write){
   write('content/about.md','**Local test** · 中文测试\n\n[Research](/research/)')
   write('content/research/interests.md','*Local preview only.*')
-  write(paper,md('title: "Test paper"\nstatus: "Preview"\nhandout: "missing.pdf"\ndate: "2026-01"\nonRequest: true','Test **abstract**.'))
+  write(paper,md('title: "Test paper"\ndescription: "Test description."\nstatus: "Preview"\nhandout: "missing.pdf"\ndate: "2026-01"\nonRequest: true','Test **abstract**.'))
   write('content/research/works-in-progress/minimal.md',md('title: "Title only"'))
-  write(publication,md('title: "测试译文"\ncategory: Translations\nstatus: Accepted\ntranslators: ["A", "B"]'))
+  write(publication,md('title: "测试译文"\ncategory: Translations\nstatus: Accepted\ntranslators: ["A", "B"]','测试摘要。'))
   write(talk,md(`title: "Test event"
 events:
   - conference: "First"
