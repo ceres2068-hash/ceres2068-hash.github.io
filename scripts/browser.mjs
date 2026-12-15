@@ -51,13 +51,14 @@ try {
         const first=await page.locator('nav a').first().boundingBox()
         const last=await page.locator('nav a').last().boundingBox()
         const name=await page.locator('.name').boundingBox()
-        assert.ok(Math.abs(photo.x-first.x)<1 && Math.abs(photo.x+photo.width-last.x-last.width)<1)
-        assert.ok(Math.abs(bio.x-name.x)<1 && photo.x-bio.x-bio.width>=47)
-        if(viewport===1440) assert.ok(bio.x<=141 && photo.width>340 && bio.width>620)
+        assert.ok(Math.abs(photo.width-(last.x+last.width-first.x))<1)
+        assert.ok(Math.abs(photo.x-name.x)<1 && Math.abs(bio.x+bio.width-last.x-last.width)<1)
+        assert.ok(bio.x-photo.x-photo.width>=47)
+        if(viewport===1440) assert.ok(photo.x<=141 && photo.width>340 && bio.width>620)
       }
       assert.ok(Math.abs(photo.width-expectedWidth)<1 && Math.abs(photo.height-expectedWidth/ratio)<1)
-      if(viewport>720) assert.ok(Math.abs(bio.y-photo.y)<1 && photo.x>=bio.x+bio.width)
-      else assert.ok(photo.y>=bio.y+bio.height)
+      if(viewport>720) assert.ok(Math.abs(bio.y-photo.y)<1 && bio.x>=photo.x+photo.width)
+      else assert.ok(bio.y>=photo.y+photo.height+31)
     }
     await checkPortrait(16/9)
     await page.locator('.about .prose').evaluate(el=>el.append('Longer biography. '.repeat(50)))
@@ -65,8 +66,8 @@ try {
     if(width===1440){
       for(const viewport of [1024,1280,1440]){
         await page.setViewportSize({width:viewport,height})
-        await page.waitForFunction(()=>Math.abs(document.querySelector('.portrait').getBoundingClientRect().left-
-          document.querySelector('nav a').getBoundingClientRect().left)<1)
+        await page.waitForFunction(()=>Math.abs(document.querySelector('.portrait').getBoundingClientRect().width-
+          document.querySelector('nav').getBoundingClientRect().width)<1)
         await checkPortrait(16/9,viewport)
         await check()
       }
