@@ -90,7 +90,7 @@ Replace this paragraph with the abstract.
 ## 三、更新 About
 
 1. 点 **Code → content → about.md → Edit**，把原句换成自己的英文简介。段落间空一行，提交即可。桌面端有肖像时左文右图，移动端先读文字。
-2. 点 **Code → public → images → portrait → Add file → Upload files**，上传 `portrait.webp` 或 `portrait.jpg`，点 **Commit changes**。替换时使用相同文件名。只保留一种格式，切换格式时先删除旧文件。删除肖像可恢复纯文字首页。横图和方图在电脑上占满右栏，在手机上最多宽 400 像素。竖图的高度约为正文高度的一半，含段落间距，不计 CV 和联系方式。照片保持原比例，可用栏宽不足时会自动缩小。
+2. 点 **Code → public → images → portrait → Add file → Upload files**，上传 `portrait.webp` 或 `portrait.jpg`，点 **Commit changes**。替换时使用相同文件名。只保留一种格式，切换格式时先删除旧文件。删除肖像可恢复纯文字首页。横图和方图在宽屏上与导航栏左右对齐，在平板上随右栏缩放，在手机上最多宽 400 像素。竖图的高度约为正文高度的一半，含段落间距，不计 CV 和联系方式。照片保持原比例，可用栏宽不足时会自动缩小。
 3. 点 **Code → content → site.yaml → Edit**。将 `email: ""` 中的空字符串替换为你的完整邮箱地址。`philpeople`、`orcid` 填个人主页完整网址，留空则隐藏。`name` 统一控制姓名，`description` 及三个以 `Description` 结尾的字段控制页面摘要。提交后检查邮箱链接是否打开邮件程序。
 4. 将公开版 CV 保存为 `cv.pdf`，点 **Code → public → documents → Add file → Upload files** 上传，提交。主页上的 **Curriculum Vitae (PDF)** 尝试新标签打开，**Download** 可直接保存。实际打开方式也受访客浏览器的 PDF 偏好影响。以后同名替换，路径始终为 `/documents/cv.pdf`。没有文件时两个链接都隐藏。
 

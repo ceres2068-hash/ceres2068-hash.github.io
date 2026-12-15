@@ -58,6 +58,19 @@ section + section { margin-top: 72px }
 .about { text-align: justify; text-align-last: start }
 .about > .prose { -webkit-hyphens: auto; hyphens: auto }
 .split { display: grid; grid-template-columns: minmax(0, 660fr) minmax(0, 340fr); column-gap: 7.4%; align-items: start }
+/* Expand the About layout to the left, keeping the navigation's right edge fixed. */
+@media (min-width: 1200px) {
+  body:has(.split.landscape) {
+    width: min(1160px, 50% + 540px - var(--gutter));
+    margin-right: calc(50% - 540px);
+  }
+}
+@media (min-width: 1024px) {
+  .split.landscape {
+    grid-template-columns: minmax(0, 1fr) min(47%, var(--nav-width, 430px));
+    column-gap: clamp(48px, 5vw, 72px);
+  }
+}
 img { width: 100%; height: auto; display: block }
 .split > .prose, .split > .cv, .split > .contact { grid-column: 1 }
 .portrait-frame { grid-area: 1 / 2 }

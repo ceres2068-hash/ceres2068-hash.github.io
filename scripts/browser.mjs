@@ -47,7 +47,14 @@ try {
       const frame=await page.locator('.portrait-frame').boundingBox()
       const photo=await page.locator('.portrait').boundingBox()
       const expectedWidth=ratio>=1 ? frame.width : Math.min(frame.width,bio.height/2*ratio)
-      if(viewport===1440 && ratio>=1) assert.ok(Math.abs(photo.width-340)<1)
+      if(viewport>=1024 && ratio>=1) {
+        const first=await page.locator('nav a').first().boundingBox()
+        const last=await page.locator('nav a').last().boundingBox()
+        const name=await page.locator('.name').boundingBox()
+        assert.ok(Math.abs(photo.x-first.x)<1 && Math.abs(photo.x+photo.width-last.x-last.width)<1)
+        assert.ok(Math.abs(bio.x-name.x)<1 && photo.x-bio.x-bio.width>=47)
+        if(viewport===1440) assert.ok(bio.x<=141 && photo.width>340 && bio.width>620)
+      }
       assert.ok(Math.abs(photo.width-expectedWidth)<1 && Math.abs(photo.height-expectedWidth/ratio)<1)
       if(viewport>720) assert.ok(Math.abs(bio.y-photo.y)<1 && photo.x>=bio.x+bio.width)
       else assert.ok(photo.y>=bio.y+bio.height)
@@ -55,6 +62,15 @@ try {
     await checkPortrait(16/9)
     await page.locator('.about .prose').evaluate(el=>el.append('Longer biography. '.repeat(50)))
     await checkPortrait(16/9)
+    if(width===1440){
+      for(const viewport of [1024,1280,1440]){
+        await page.setViewportSize({width:viewport,height})
+        await page.waitForFunction(()=>Math.abs(document.querySelector('.portrait').getBoundingClientRect().left-
+          document.querySelector('nav a').getBoundingClientRect().left)<1)
+        await checkPortrait(16/9,viewport)
+        await check()
+      }
+    }
     // Swap in the vertical test image, never a published photograph.
     await page.locator('.portrait').evaluate(async img=>{
       img.removeAttribute('srcset')

@@ -4,7 +4,7 @@ import data from '../../.generated/data.json'
 const {about,portrait,cv,info} = data
 ---
 <Layout page="about">
-  <div class={portrait?'about split':'about'}>
+  <div class:list={['about', {split: portrait, landscape: portrait && portrait.width >= portrait.height}]}>
     <div class="prose" set:html={about} />
     {cv && <div class="cv">
       <a href={cv} target="_blank" rel="noopener">Curriculum Vitae</a>
@@ -15,22 +15,26 @@ const {about,portrait,cv,info} = data
       {info.orcid && <a href={info.orcid}>ORCID</a>}
     </div>}
     {portrait && <div class="portrait-frame">
-      <img class="portrait" src={portrait.src} srcset={portrait.srcset} sizes="(max-width: 720px) min(90vw, 400px), min(29vw, 340px)"
+      <img class="portrait" src={portrait.src} srcset={portrait.srcset} sizes="(max-width: 720px) min(100vw - 48px, 400px), (max-width: 1023px) 37vw, 440px"
         width={portrait.width} height={portrait.height} alt={'Portrait of '+info.name} />
       <script is:inline>
         {
           const frame = document.currentScript.parentElement
-          const bio = frame.closest('.about').querySelector('.prose')
+          const about = frame.closest('.about')
+          const bio = about.querySelector('.prose')
+          const nav = document.querySelector('header nav')
           const photo = frame.querySelector('img')
           if ('ResizeObserver' in window) {
             const resize = () => {
               const height = bio.getBoundingClientRect().height
               const ratio = photo.getAttribute('width') / photo.getAttribute('height')
-              // Landscape images fill the column. Only vertical portraits follow text height.
+              if (ratio >= 1) about.style.setProperty('--nav-width', nav.getBoundingClientRect().width + 'px')
               photo.style.width = ratio >= 1 ? '100%' : (height ? height / 2 : 160) * ratio + 'px'
             }
             resize()
-            new ResizeObserver(resize).observe(bio)
+            const observer = new ResizeObserver(resize)
+            observer.observe(bio)
+            observer.observe(nav)
           }
         }
       </script>
