@@ -15,7 +15,16 @@ events:
     location: "Baltimore"
     date: "2024-04"
     type: ""
-    presented: false
+    presented: true
+    handout: ""
+    slides: ""
+    website: ""
+  - conference: "The Norman Kretzman Undergraduate Conference"
+    host: "Cornell University"
+    location: "Ithaca"
+    date: "2024-03"
+    type: ""
+    presented: true
     handout: ""
     slides: ""
     website: ""
