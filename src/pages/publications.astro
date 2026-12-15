@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Resources from '../components/Resources.astro'
+import data from '../../.generated/data.json'
+const citation=p=>[p.journal,p.publisher,[p.volume,p.issue && '('+p.issue+')'].filter(Boolean).join(''),p.pages].filter(Boolean).join(', ')
+---
+<Layout page="publications">
+  {data.publications.map(({category,items})=><section>
+    <h2>{category}</h2>
+    {items.map(p=><article>
+      <h3 lang={/[\u4e00-\u9fff]/.test(p.title)?'zh':undefined}>{p.title}</h3>
+      {p.authors && <p>{p.authors}</p>}
+      {p.originalAuthor && <p>By {p.originalAuthor}</p>}
+      {p.originalTitle && <p>Original title: <i>{p.originalTitle}</i></p>}
+      {p.translators && <p>Translated by {p.translators}</p>}
+      <p class="meta">{[citation(p),p.year,p.status!=='Published'&&p.status].filter(Boolean).join(' · ')}</p>
+      <Resources entry={p} />
+    </article>)}
+  </section>)}
+</Layout>

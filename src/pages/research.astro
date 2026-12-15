@@ -1,0 +1,46 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Resources from '../components/Resources.astro'
+import data from '../../.generated/data.json'
+const {interests,working,progress,years}=data
+const sections=[{title:'Working Papers',items:working},{title:'Works in Progress',items:progress}]
+const format = (date, day=false) => {
+  if (!date) return ''
+  const [year, month='01', number='01'] = date.split('-')
+  const instant = new Date([year, month, number].join('-') + 'T00:00:00Z')
+  return instant.toLocaleDateString('en-US', {
+    timeZone: 'UTC', year: 'numeric', month: date.length>4 ? 'long' : undefined,
+    day: day && date.length===10 ? 'numeric' : undefined
+  })
+}
+---
+<Layout page="research">
+  {interests && <section>
+    <h2>Research Interests</h2>
+    <div class="prose" set:html={interests} />
+  </section>}
+  {sections.filter(s=>s.items.length).map(s=><section>
+    <h2>{s.title}</h2>
+    {s.items.map(p=><article>
+      <h3>{p.title}</h3>
+      {p.coauthors && <p class="meta">With {p.coauthors}</p>}
+      {(p.status||p.date) && <p class="meta">{[p.status,format(p.date)].filter(Boolean).join(' · ')}</p>}
+      {p.description && <p>{p.description}</p>}
+      <Resources entry={p} />
+    </article>)}
+  </section>)}
+  {years.length>0 && <section>
+    <h2>Presentations</h2>
+    {years.map(({year,events})=><div class="year-group">
+      <h3>{year}</h3>
+      <div>
+        {events.map(e=><div class={e.showTitle?'talk':'talk related'}>
+          {e.showTitle && <h4>{e.title}</h4>}
+          <p>{[e.conference,e.host,e.location].filter(Boolean).join(', ')}</p>
+          <p class="meta">{[format(e.date,true),e.type].filter(Boolean).join(' · ')}</p>
+          <Resources entry={e} />
+        </div>)}
+      </div>
+    </div>)}
+  </section>}
+</Layout>

@@ -1,0 +1,42 @@
+---
+import data from '../../.generated/data.json'
+import '../styles/global.css'
+const { page } = Astro.props
+const { info, base, site, urls, labels } = data
+const title = page === 'about' ? info.name : labels[page] + ' — ' + info.name
+const description = info[page+'Description'] || info.description || title
+const canonical = site && site + urls[page]
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={base+'favicon.svg'} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={info.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+    <header>
+      <a class="name" href={urls.about}>{info.name}</a>
+      <nav aria-label="Main">
+        {Object.entries(labels).map(([key,label]) => (
+          <a href={urls[key]} aria-current={key===page?'page':undefined}>{label}</a>
+        ))}
+      </nav>
+    </header>
+    <main id="main">
+      <h1 class={page==='about'?'sr-only':undefined}>{labels[page]}</h1>
+      <slot />
+    </main>
+    <footer>© <span id="year">{new Date().getFullYear()}</span> {info.name}</footer>
+    <script is:inline>document.getElementById('year').textContent = new Date().getFullYear()</script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+---
+const {entry:p} = Astro.props
+const links = [
+  ['Manuscript (PDF)',p.manuscript], ['Handout (PDF)',p.handout], ['Slides (PDF)',p.slides],
+  ['PDF',p.pdf], ['DOI',p.doi && 'https://doi.org/'+p.doi], [p.category?'Publisher':'External link',p.externalUrl],
+  ['Conference website',p.website]
+].filter(([,url])=>url)
+---
+{(p.abstract || links.length>0) && <div class="resources">
+  {p.abstract && <details>
+    <summary>Abstract</summary>
+    <div class="prose" set:html={p.abstract} />
+  </details>}
+  {links.map(([label,url])=><a href={url}>{label}</a>)}
+</div>}
+{p.onRequest && !p.manuscript && <p class="note">Manuscript available upon request.</p>}
+{p.note && <p class="note">{p.note}</p>}

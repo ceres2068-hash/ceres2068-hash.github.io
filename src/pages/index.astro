@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro'
+import data from '../../.generated/data.json'
+const {about,portrait,cv,info} = data
+---
+<Layout page="about">
+  <div class={portrait?'about split':'about'}>
+    <div class="prose" set:html={about} />
+    {cv && <div class="cv">
+      <a href={cv} target="_blank" rel="noopener">Curriculum Vitae (PDF)</a>
+      <a class="small" href={cv} download="cv.pdf" aria-label="Download curriculum vitae as PDF">Download</a>
+    </div>}
+    {(info.email||info.philpeople||info.orcid) && <div class="contact">
+      {info.email && <a href={'mailto:'+info.email}>{info.email}</a>}
+      {info.philpeople && <a href={info.philpeople}>PhilPeople</a>}
+      {info.orcid && <a href={info.orcid}>ORCID</a>}
+    </div>}
+    {portrait && <div class="portrait-frame">
+      <img class="portrait" src={portrait.src} srcset={portrait.srcset} sizes="(max-width: 720px) 164px, 230px"
+        width={portrait.width} height={portrait.height} alt={'Portrait of '+info.name} />
+    </div>}
+  </div>
+</Layout>

@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro'
+import data from '../../.generated/data.json'
+const {photos,info}=data
+---
+<Layout page="photography">
+  {photos.length>0 && <div>
+    <div class="gallery">
+      {photos.map((p,i)=><figure>
+        <a href={p.large} aria-label={'View '+p.alt}>
+          <img src={p.src} srcset={p.srcset} sizes="(max-width: 720px) calc(100vw - 48px), (min-width: 1200px) 524px, 44vw"
+            width={p.width} height={p.height} loading={i<2?'eager':'lazy'} decoding="async" alt={p.alt} />
+        </a>
+        {p.caption && <figcaption>{p.caption}</figcaption>}
+      </figure>)}
+    </div>
+    <p class="copyright">All photographs © {info.name}.</p>
+    <dialog aria-label="Photo viewer">
+      <div class="viewer-controls">
+        <span id="counter" aria-live="polite" aria-atomic="true"></span>
+        {photos.length>1 && <button type="button" id="previous" aria-label="Previous photograph">Previous</button>}
+        {photos.length>1 && <button type="button" id="next" aria-label="Next photograph">Next</button>}
+        <button id="close-viewer" type="button" autofocus>Close</button>
+      </div>
+      <div class="stage"></div>
+      <div id="caption"></div>
+    </dialog>
+  </div>}
+</Layout>
+<script>
+  import '../utils/gallery.js'
+</script>
