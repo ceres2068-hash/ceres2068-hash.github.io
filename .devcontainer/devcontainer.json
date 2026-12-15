@@ -1,0 +1,11 @@
+{
+  "name": "Private website preview",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24-bookworm",
+  "remoteUser": "node",
+  "forwardPorts": [4321],
+  "portsAttributes": {
+    "4321": { "label": "Website preview", "onAutoForward": "openBrowser" }
+  },
+  "otherPortsAttributes": { "onAutoForward": "ignore" },
+  "postAttachCommand": "bash .devcontainer/start.sh"
+}

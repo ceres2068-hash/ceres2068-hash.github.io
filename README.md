@@ -1,5 +1,15 @@
 # Runyang Gu｜个人主页维护手册
 
+## 私有预览
+
+1. 在本页下方的速查表进入相应目录，在线编辑后点 **Commit changes**，保存到 `main`。新增报告要在 [presentations](content/research/presentations/) 中建文件，**不要直接改模板**。
+2. 打开 [我的 Codespaces](https://github.com/codespaces)，点此仓库已有的预览环境。首次使用或环境过期后，回到仓库点 **Code → Codespaces → +**，选择 `main` 与双核机型。无需输入命令。
+3. 等待浏览器打开预览。如果没自动打开，在编辑器的底部点 **PORTS（端口）**，找到 **4321 / Website preview**，确认 **Visibility** 是 **Private**，点击地球图标 **Open in Browser**。若面板未显示，打开左上角菜单中的 **View → Terminal** 即可看到下方的 **PORTS** 选项卡。不要把端口切换为 Public。
+4. 在 GitHub 网页端提交新内容后，刷新预览页即可。每次普通刷新都会检查 `main` 是否有新提交，发现变化后重新构建。首次安装依赖和生成大量图片需要多等一会儿。只读取 GitHub 上保存的版本，不会提交或覆盖编辑器里的文件。
+5. 看完后到 [我的 Codespaces](https://github.com/codespaces)，点当前环境右边的 **… → Stop codespace**。仅关闭浏览器标签不一定会停止计时。停止后仍占用存储额度。请留意账号的免费额度，避免开启付费超额使用。环境已停止时，先重新打开同一个 Codespace 再访问预览。
+
+预览只在该环境运行期间可用。构建报错时请按提示修正相应文件，提交后刷新。请勿把预览地址作为正式网站地址分享。
+
 ## 日常操作速查
 
 下表中的路径从 GitHub 仓库的 **Code** 首页开始。**私有编辑阶段**，直接进入下表的目录，点铅笔编辑或用 **Add file** 增加文件，最后点 **Commit changes** 保存。网站不会发布。Actions 显示 Skipped 属于正常现象。公开并启用 Pages 后，再到 **Actions** 查看发布结果。
