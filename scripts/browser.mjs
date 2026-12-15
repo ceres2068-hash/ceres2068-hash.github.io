@@ -35,12 +35,41 @@ try {
     await page.goto('https://example.invalid/test/')
     await check()
     assert.match(await page.locator('main').innerText(),/中文测试/)
-    const bio=await page.locator('.about .prose').boundingBox()
-    const portrait=await page.locator('.portrait').boundingBox()
-    if(width>720){
-      assert.ok(Math.abs(bio.y-portrait.y)<1 && Math.abs(bio.height-portrait.height)<1)
-    } else {
-      assert.ok(portrait.width<=164 && portrait.y>=bio.y+bio.height)
+    async function checkPortrait(ratio,viewport=width) {
+      // Let ResizeObserver respond to changes in the biography.
+      await page.waitForFunction(ratio => {
+        const bio=document.querySelector('.about .prose')
+        const photo=document.querySelector('.portrait')
+        const width=bio.getBoundingClientRect().height/2*Math.min(1,ratio)
+        return Math.abs(parseFloat(photo.style.width)-width)<1
+      },ratio)
+      const bio=await page.locator('.about .prose').boundingBox()
+      const frame=await page.locator('.portrait-frame').boundingBox()
+      const photo=await page.locator('.portrait').boundingBox()
+      const expectedWidth=Math.min(frame.width,bio.height/2*Math.min(1,ratio))
+      assert.ok(Math.abs(photo.width-expectedWidth)<1 && Math.abs(photo.height-expectedWidth/ratio)<1)
+      if(viewport>720) assert.ok(Math.abs(bio.y-photo.y)<1 && photo.x>=bio.x+bio.width)
+      else assert.ok(photo.y>=bio.y+bio.height)
+    }
+    await checkPortrait(16/9)
+    await page.locator('.about .prose').evaluate(el=>el.append('Longer biography. '.repeat(50)))
+    await checkPortrait(16/9)
+    // Swap in the vertical test image, never a published photograph.
+    await page.locator('.portrait').evaluate(async img=>{
+      img.removeAttribute('srcset')
+      img.width=600
+      img.height=900
+      img.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900"/>')
+      await img.decode()
+    })
+    await page.locator('.about .prose').evaluate(el=>el.append('Another paragraph. '.repeat(20)))
+    await checkPortrait(2/3)
+    await check()
+    if(width===1440){
+      await page.setViewportSize({width:390,height})
+      await checkPortrait(2/3,390)
+      await page.setViewportSize({width,height})
+      await checkPortrait(2/3)
     }
     await page.locator('nav a').nth(1).click()
     await page.locator('summary').click()

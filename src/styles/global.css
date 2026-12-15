@@ -59,20 +59,10 @@ section + section { margin-top: 72px }
 .about > .prose { -webkit-hyphens: auto; hyphens: auto }
 .split { display: grid; grid-template-columns: minmax(0, 660fr) minmax(0, 340fr); column-gap: 7.4%; align-items: start }
 img { width: 100%; height: auto; display: block }
-/* Only the biography sets the first row height. Contact links sit below it. */
+/* The biography sets the portrait's long edge, excluding CV and contact. */
 .split > .prose, .split > .cv, .split > .contact { grid-column: 1 }
-.portrait-frame { position: relative; grid-area: 1 / 2; align-self: stretch }
-.split > .prose:empty { min-height: 240px }
-.portrait {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: auto;
-  height: 100%;
-  max-width: 100%;
-  object-fit: contain;
-  object-position: left top;
-}
+.portrait-frame { grid-area: 1 / 2 }
+.portrait { width: 160px; max-width: 100%; height: auto }
 .cv, .contact { margin-top: 32px; gap: 8px 22px }
 .cv + .contact { margin-top: 12px }
 .small, .meta, .resources, .note { font-size: .875rem; line-height: 1.7 }
@@ -127,8 +117,7 @@ dialog[open] {
   h1 { margin-bottom: 40px }
   section + section { margin-top: 56px }
   .split { display: block }
-  .split > .prose:empty { min-height: 0 }
-  .portrait { position: static; margin-top: 32px; width: min(100%,164px); height: auto }
+  .portrait-frame { margin-top: 32px }
   .gallery { --columns: 1; grid-template-columns: minmax(0,1fr) }
   .year-group { display: block }
   .year-group h3 { margin-bottom: 16px }

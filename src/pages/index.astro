@@ -15,8 +15,24 @@ const {about,portrait,cv,info} = data
       {info.orcid && <a href={info.orcid}>ORCID</a>}
     </div>}
     {portrait && <div class="portrait-frame">
-      <img class="portrait" src={portrait.src} srcset={portrait.srcset} sizes="(max-width: 720px) 164px, 230px"
+      <img class="portrait" src={portrait.src} srcset={portrait.srcset} sizes="(max-width: 720px) min(90vw, 400px), min(29vw, 340px)"
         width={portrait.width} height={portrait.height} alt={'Portrait of '+info.name} />
+      <script is:inline>
+        {
+          const frame = document.currentScript.parentElement
+          const bio = frame.closest('.about').querySelector('.prose')
+          const photo = frame.querySelector('img')
+          if ('ResizeObserver' in window) {
+            const resize = () => {
+              const height = bio.getBoundingClientRect().height
+              const ratio = photo.getAttribute('width') / photo.getAttribute('height')
+              photo.style.width = (height ? height / 2 : 160) * Math.min(1, ratio) + 'px'
+            }
+            resize()
+            new ResizeObserver(resize).observe(bio)
+          }
+        }
+      </script>
     </div>}
   </div>
 </Layout>
