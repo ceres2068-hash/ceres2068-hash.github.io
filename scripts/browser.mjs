@@ -37,16 +37,17 @@ try {
     assert.match(await page.locator('main').innerText(),/中文测试/)
     async function checkPortrait(ratio,viewport=width) {
       // Let ResizeObserver respond to changes in the biography.
-      await page.waitForFunction(ratio => {
+      if(ratio<1) await page.waitForFunction(ratio => {
         const bio=document.querySelector('.about .prose')
         const photo=document.querySelector('.portrait')
-        const width=bio.getBoundingClientRect().height/2*Math.min(1,ratio)
+        const width=bio.getBoundingClientRect().height/2*ratio
         return Math.abs(parseFloat(photo.style.width)-width)<1
       },ratio)
       const bio=await page.locator('.about .prose').boundingBox()
       const frame=await page.locator('.portrait-frame').boundingBox()
       const photo=await page.locator('.portrait').boundingBox()
-      const expectedWidth=Math.min(frame.width,bio.height/2*Math.min(1,ratio))
+      const expectedWidth=ratio>=1 ? frame.width : Math.min(frame.width,bio.height/2*ratio)
+      if(viewport===1440 && ratio>=1) assert.ok(Math.abs(photo.width-340)<1)
       assert.ok(Math.abs(photo.width-expectedWidth)<1 && Math.abs(photo.height-expectedWidth/ratio)<1)
       if(viewport>720) assert.ok(Math.abs(bio.y-photo.y)<1 && photo.x>=bio.x+bio.width)
       else assert.ok(photo.y>=bio.y+bio.height)
